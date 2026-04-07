@@ -1,7 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 export default function App() {
   const [selection, setSelection] = useState('none')
+  const bgColor = selection === 'none' ? '#202020' : selection === 'yes' ? '#63D271' : '#E64A33'
+
+  useEffect(() => {
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', bgColor)
+    }
+  }, [bgColor])
 
   return (
     <div
